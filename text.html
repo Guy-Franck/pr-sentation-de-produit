@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="color-scheme" content="light dark" />
+    <title>Boutique Premium</title>
+    <script>
+        try {
+            if (localStorage.getItem("theme") === "dark") {
+                document.documentElement.classList.add("dark");
+            }
+        } catch (_) {}
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @custom-variant dark (&:where(.dark, .dark *));
+    </style>
+    <style>
+        body {
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+        .fade-up:nth-child(1) { animation-delay: 0.2s; }
+        .fade-up:nth-child(2) { animation-delay: 0.5s; }
+        .fade-up:nth-child(3) { animation-delay: 0.8s; }
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .fade-up {
+                opacity: 1;
+                transform: none;
+                animation: none;
+            }
+            body,
+            .favorite,
+            .cart-btn,
+            #themeToggle {
+                transition: none !important;
+            }
+        }
+        .favorite {
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .favorite.active {
+            color: #ef4444 !important;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white min-h-screen">
+    <header class="flex items-center justify-between px-6 py-5">
+        <h1 class="text-3xl font-bold">Boutique Premium</h1>
+
+        <button
+            id="themeToggle"
+            type="button"
+            class="p-2.5 rounded-full transition duration-300 cursor-pointer bg-black text-white dark:bg-white dark:text-black hover:scale-105"
+            aria-label="Activer le mode sombre"
+            aria-pressed="false"
+        >
+            <svg class="w-6 h-6 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+            </svg>
+            <svg class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+        </button>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <article class="fade-up group bg-white/70 dark:bg-white/10 backdrop-blur-lg rounded-3xl shadow-xl overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden">
+                        <img
+                            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=600&fit=crop"
+                            alt="Sneakers Elite — chaussures de sport rouges"
+                            width="800"
+                            height="600"
+                            class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                        <span class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm">Nouveau</span>
+                    </div>
+                    <div class="p-6 pb-0">
+                        <div class="flex items-center justify-between mb-2">
+                            <h2 class="text-2xl font-bold">Sneakers Elite</h2>
+                            <button
+                                type="button"
+                                class="favorite text-gray-400 dark:text-gray-500 text-2xl hover:scale-110"
+                                data-favorite-id="sneakers"
+                                data-label-add="Ajouter Sneakers Elite aux favoris"
+                                data-label-remove="Retirer Sneakers Elite des favoris"
+                                aria-label="Ajouter Sneakers Elite aux favoris"
+                                aria-pressed="false"
+                            >♡</button>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Chaussures modernes conçues pour le confort et le style.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <div class="flex items-center justify-between border-t border-gray-200/50 dark:border-gray-700/50 pt-4">
+                        <span class="text-2xl font-bold"><data value="129">129&nbsp;€</data></span>
+                        <button type="button" class="cart-btn bg-black text-white dark:bg-white dark:text-black px-5 py-2 rounded-full hover:bg-orange-700 transition cursor-pointer">Ajouter</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="fade-up group bg-white/70 dark:bg-white/10 backdrop-blur-lg rounded-3xl shadow-xl overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden">
+                        <img
+                            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=600&fit=crop"
+                            alt="Montre Luxor — montre élégante"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                            class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                        <span class="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm">Promo</span>
+                    </div>
+                    <div class="p-6 pb-0">
+                        <div class="flex items-center justify-between mb-2">
+                            <h2 class="text-2xl font-bold">Montre Luxor</h2>
+                            <button
+                                type="button"
+                                class="favorite text-gray-400 dark:text-gray-500 text-2xl hover:scale-110"
+                                data-favorite-id="montre"
+                                data-label-add="Ajouter Montre Luxor aux favoris"
+                                data-label-remove="Retirer Montre Luxor des favoris"
+                                aria-label="Ajouter Montre Luxor aux favoris"
+                                aria-pressed="false"
+                            >♡</button>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Une montre élégante avec finition premium.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <div class="flex items-center justify-between border-t border-gray-200/50 dark:border-gray-700/50 pt-4">
+                        <span class="text-2xl font-bold"><data value="249">249&nbsp;€</data></span>
+                        <button type="button" class="cart-btn bg-black text-white dark:bg-white dark:text-black px-5 py-2 rounded-full hover:bg-orange-700 transition cursor-pointer">Ajouter</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="fade-up group bg-white/70 dark:bg-white/10 backdrop-blur-lg rounded-3xl shadow-xl overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden">
+                        <img
+                            src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&h=600&fit=crop"
+                            alt="Smartphone Nova — téléphone moderne"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                            class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                        <span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm">Meilleure vente</span>
+                    </div>
+                    <div class="p-6 pb-0">
+                        <div class="flex items-center justify-between mb-2">
+                            <h2 class="text-2xl font-bold">Smartphone Nova</h2>
+                            <button
+                                type="button"
+                                class="favorite text-gray-400 dark:text-gray-500 text-2xl hover:scale-110"
+                                data-favorite-id="smartphone"
+                                data-label-add="Ajouter Smartphone Nova aux favoris"
+                                data-label-remove="Retirer Smartphone Nova des favoris"
+                                aria-label="Ajouter Smartphone Nova aux favoris"
+                                aria-pressed="false"
+                            >♡</button>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Performance exceptionnelle avec design futuriste.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <div class="flex items-center justify-between border-t border-gray-200/50 dark:border-gray-700/50 pt-4">
+                        <span class="text-2xl font-bold"><data value="899">899&nbsp;€</data></span>
+                        <button type="button" class="cart-btn bg-black text-white dark:bg-white dark:text-black px-5 py-2 rounded-full hover:bg-orange-700 transition cursor-pointer">Ajouter</button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <script>
+        const html = document.documentElement;
+        const themeToggle = document.getElementById("themeToggle");
+        const FAVORITES_KEY = "favorites";
+        const cartTimeouts = new WeakMap();
+
+        function safeGet(key) {
+            try {
+                return localStorage.getItem(key);
+            } catch {
+                return null;
+            }
+        }
+
+        function safeSet(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch (_) {}
+        }
+
+        function getFavorites() {
+            const raw = safeGet(FAVORITES_KEY);
+            if (!raw) return new Set();
+            try {
+                return new Set(JSON.parse(raw));
+            } catch {
+                return new Set();
+            }
+        }
+
+        function saveFavorites(favorites) {
+            safeSet(FAVORITES_KEY, JSON.stringify([...favorites]));
+        }
+
+        function setFavoriteState(btn, isActive) {
+            btn.classList.toggle("active", isActive);
+            btn.textContent = isActive ? "♥" : "♡";
+            btn.setAttribute("aria-pressed", String(isActive));
+            btn.setAttribute("aria-label", isActive ? btn.dataset.labelRemove : btn.dataset.labelAdd);
+        }
+
+        function updateThemeButton() {
+            const isDark = html.classList.contains("dark");
+            themeToggle.setAttribute("aria-pressed", String(isDark));
+            themeToggle.setAttribute(
+                "aria-label",
+                isDark ? "Activer le mode clair" : "Activer le mode sombre"
+            );
+        }
+
+        updateThemeButton();
+
+        themeToggle.addEventListener("click", () => {
+            html.classList.toggle("dark");
+            safeSet("theme", html.classList.contains("dark") ? "dark" : "light");
+            updateThemeButton();
+        });
+
+        const favorites = getFavorites();
+        document.querySelectorAll(".favorite").forEach((btn) => {
+            const id = btn.dataset.favoriteId;
+            if (favorites.has(id)) {
+                setFavoriteState(btn, true);
+            }
+
+            btn.addEventListener("click", () => {
+                const isActive = !btn.classList.contains("active");
+                setFavoriteState(btn, isActive);
+                if (isActive) {
+                    favorites.add(id);
+                } else {
+                    favorites.delete(id);
+                }
+                saveFavorites(favorites);
+            });
+        });
+
+        document.querySelectorAll(".cart-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const previous = cartTimeouts.get(btn);
+                if (previous) clearTimeout(previous);
+
+                btn.textContent = "✓ Ajouté";
+                btn.disabled = true;
+                btn.classList.add("opacity-80", "cursor-not-allowed");
+
+                const timeout = setTimeout(() => {
+                    btn.textContent = "Ajouter";
+                    btn.disabled = false;
+                    btn.classList.remove("opacity-80", "cursor-not-allowed");
+                    cartTimeouts.delete(btn);
+                }, 1500);
+
+                cartTimeouts.set(btn, timeout);
+            });
+        });
+    </script>
+</body>
+</html>
